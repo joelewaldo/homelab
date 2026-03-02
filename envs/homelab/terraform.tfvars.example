@@ -1,0 +1,91 @@
+# Provider credentials can come from .env via TF_VAR_* variables.
+# Keep secrets out of this file.
+
+# Optional if not supplied via .env
+# pm_api_url          = "https://192.168.0.159:8006/api2/json"
+# pm_api_token_id     = "terraform-proxmox@pve!terraform"
+# pm_api_token_secret = "REPLACE_ME"
+# pm_tls_insecure     = true
+
+talos_template_name = "talos-1-12-template"
+nameservers         = ["192.168.0.1", "1.1.1.1"]
+network_mode        = "dhcp"
+cluster_network = {
+  cidr    = 24
+  gateway = "192.168.0.1"
+}
+
+nodes = {
+  # Proxmox cluster nodes:
+  # pve1 = 192.168.0.159
+  # pve2 = 192.168.0.245
+  # pve3 = 192.168.0.251
+  # pve4 = 192.168.0.204
+  # pve5 = 192.168.0.248
+  # pve6 = 192.168.0.131
+  talos-cp-01 = {
+    role        = "controlplane"
+    target_node = "pve1"
+    vmid        = 210
+    ip          = "192.168.0.20"
+    storage     = "local-lvm"
+    disk_size   = "80G"
+    cores       = 4
+    memory_mb   = 8192
+  }
+
+  talos-cp-02 = {
+    role        = "controlplane"
+    target_node = "pve2"
+    vmid        = 211
+    ip          = "192.168.0.21"
+    storage     = "local-lvm"
+    disk_size   = "80G"
+    cores       = 4
+    memory_mb   = 8192
+  }
+
+  talos-cp-03 = {
+    role        = "controlplane"
+    target_node = "pve3"
+    vmid        = 212
+    ip          = "192.168.0.22"
+    storage     = "local-lvm"
+    disk_size   = "80G"
+    cores       = 4
+    memory_mb   = 8192
+  }
+
+  talos-wk-01 = {
+    role        = "worker"
+    target_node = "pve4"
+    vmid        = 220
+    ip          = "192.168.0.30"
+    storage     = "local-lvm"
+    disk_size   = "150G"
+    cores       = 4
+    memory_mb   = 12288
+  }
+
+  talos-wk-02 = {
+    role        = "worker"
+    target_node = "pve5"
+    vmid        = 221
+    ip          = "192.168.0.31"
+    storage     = "local-lvm"
+    disk_size   = "150G"
+    cores       = 4
+    memory_mb   = 12288
+  }
+
+  talos-wk-03 = {
+    role        = "worker"
+    target_node = "pve6"
+    vmid        = 222
+    ip          = "192.168.0.32"
+    storage     = "local-lvm"
+    disk_size   = "150G"
+    cores       = 4
+    memory_mb   = 12288
+  }
+}
