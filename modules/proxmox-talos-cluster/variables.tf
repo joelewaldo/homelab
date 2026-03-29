@@ -1,6 +1,13 @@
 variable "talos_template_name" {
   description = "Existing Proxmox VM template name that contains the Talos image"
   type        = string
+  default     = null
+}
+
+variable "talos_template_vmid" {
+  description = "Existing Proxmox VM template VMID to clone from. Prefer this over name."
+  type        = number
+  default     = null
 }
 
 variable "nameservers" {
@@ -37,6 +44,7 @@ variable "nodes" {
     vmid        = number
     ip          = string
     storage     = string
+    cloudinit_storage = optional(string, "local-lvm")
     disk_size   = string
     bridge      = optional(string, "vmbr0")
     cpu_type    = optional(string, "host")

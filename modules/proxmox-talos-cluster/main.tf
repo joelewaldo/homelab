@@ -5,13 +5,16 @@ resource "proxmox_vm_qemu" "talos" {
   target_node = each.value.target_node
   vmid        = each.value.vmid
 
-  clone      = var.talos_template_name
+  clone      = var.talos_template_vmid == null ? var.talos_template_name : null
+  clone_id   = var.talos_template_vmid
   full_clone = true
 
   start_at_node_boot = each.value.onboot
   boot               = "order=scsi0;net0"
   os_type            = "cloud-init"
   agent              = 1
+  define_connection_info = lower(var.network_mode) == "dhcp"
+  skip_ipv6          = true
   scsihw             = "virtio-scsi-single"
 
   memory  = each.value.memory_mb
@@ -39,5 +42,12 @@ resource "proxmox_vm_qemu" "talos" {
     type    = "disk"
     storage = each.value.storage
     size    = each.value.disk_size
+  }
+
+  # Talos NoCloud metadata is delivered via a cloud-init CDROM device.
+  disk {
+    slot    = "ide2"
+    type    = "cloudinit"
+    storage = each.value.cloudinit_storage
   }
 }

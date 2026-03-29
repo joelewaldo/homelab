@@ -23,6 +23,13 @@ variable "pm_tls_insecure" {
 variable "talos_template_name" {
   description = "Existing Proxmox VM template name that contains the Talos image"
   type        = string
+  default     = null
+}
+
+variable "talos_template_vmid" {
+  description = "Existing Proxmox VM template VMID to clone from. Prefer this over name."
+  type        = number
+  default     = null
 }
 
 variable "nameservers" {

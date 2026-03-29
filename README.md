@@ -18,6 +18,7 @@ This gives explicit per-node customization with less copy/paste.
 ## .env + tfvars
 
 Use `.env` for sensitive/provider values (via `TF_VAR_*`) and keep node layout in `terraform.tfvars`.
+Prefer `talos_template_vmid = 900` in `terraform.tfvars`, and keep the source template on shared storage so the cluster can clone it across nodes.
 
 ## Run
 
